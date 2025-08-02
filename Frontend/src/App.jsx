@@ -9,8 +9,9 @@ function App() {
   const [selectedColor, setSelectedColor] = useState('#ef4444');
   const [applyColorTrigger, setApplyColorTrigger] = useState(0);
   const [downloadTrigger, setDownloadTrigger] = useState(0);
-  // Add state for mask visibility
   const [areMasksVisible, setAreMasksVisible] = useState(true);
+  // Add state trigger for the undo action
+  const [undoTrigger, setUndoTrigger] = useState(0);
 
   return (
     <div id="app-container">
@@ -21,9 +22,10 @@ function App() {
           setSelectedColor={setSelectedColor}
           onApplyColor={() => setApplyColorTrigger(c => c + 1)}
           onDownload={() => setDownloadTrigger(c => c + 1)}
-          // Pass visibility state and setter to the Toolbar
           areMasksVisible={areMasksVisible}
           onToggleMasks={() => setAreMasksVisible(v => !v)}
+          // Pass the undo trigger setter to the Toolbar
+          onUndo={() => setUndoTrigger(c => c + 1)}
         />
         <CanvasDisplay
           imageUrl={imageUrl}
@@ -31,8 +33,9 @@ function App() {
           selectedColor={selectedColor}
           applyColorTrigger={applyColorTrigger}
           downloadTrigger={downloadTrigger}
-          // Pass visibility state to the Canvas
           areMasksVisible={areMasksVisible}
+          // Pass the undo trigger itself to the Canvas
+          undoTrigger={undoTrigger}
         />
       </main>
     </div>
