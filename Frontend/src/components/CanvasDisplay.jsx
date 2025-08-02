@@ -8,41 +8,50 @@ export default function CanvasDisplay({
   setImageUrl, 
   selectedColor, 
   applyColorTrigger, 
-  downloadTrigger 
+  downloadTrigger,
+  areMasksVisible // Receive new prop
 }) {
   const canvasRef = useRef(null);
   const fabricCanvasRef = useRef(null);
   const [masks, setMasks] = useState([]);
-  // We'll add state to keep track of our final colored objects
   const [colorizedObjects, setColorizedObjects] = useState([]);
 
-  // This hook now uses a simpler, more direct method to apply color.
+  // This new hook handles toggling mask visibility
   useEffect(() => {
-    if (applyColorTrigger === 0) return;
-
     const canvas = fabricCanvasRef.current;
-    if (!canvas || masks.length === 0) return;
+    if (!canvas) return;
 
-    // Go through each green mask and change its color
-    const newColorized = masks.map(mask => {
-      mask.set({
-        fill: selectedColor, // Apply the selected color
-        stroke: 'transparent', // Remove the border
-      });
-      return mask;
+    // Combine all mask-like objects
+    const allMaskObjects = [...masks, ...colorizedObjects];
+
+    // Loop through and set visibility
+    allMaskObjects.forEach(obj => {
+      obj.set('visible', areMasksVisible);
     });
 
-    // Add these newly colored masks to our final collection
-    setColorizedObjects(prev => [...prev, ...newColorized]);
-    
-    // Clear the temporary green selection masks
-    setMasks([]);
-
     canvas.renderAll();
+  }, [areMasksVisible]); // Depends on the visibility state
 
+  // useEffect for applyColorTrigger
+  useEffect(() => {
+    if (applyColorTrigger === 0) return;
+    const canvas = fabricCanvasRef.current;
+    if (!canvas || masks.length === 0) return;
+    const newColorized = masks.map(mask => {
+      mask.set({
+        fill: selectedColor,
+        stroke: 'transparent',
+      });
+      // Make sure new objects respect the current visibility setting
+      mask.set('visible', areMasksVisible);
+      return mask;
+    });
+    setColorizedObjects(prev => [...prev, ...newColorized]);
+    setMasks([]);
+    canvas.renderAll();
   }, [applyColorTrigger]);
 
-  // This hook for downloading remains the same
+  // useEffect for downloadTrigger
   useEffect(() => {
     if (downloadTrigger === 0) return;
     const canvas = fabricCanvasRef.current;
@@ -59,15 +68,15 @@ export default function CanvasDisplay({
   const drawMask = (maskData) => {
     const canvas = fabricCanvasRef.current;
     if (!canvas) return;
-
     const newMask = new fabric.Polygon(maskData, {
       fill: 'rgba(68, 196, 128, 0.5)',
       stroke: '#44c480',
       strokeWidth: 2,
       selectable: false,
       evented: false,
+      // Ensure new masks respect the current visibility setting
+      visible: areMasksVisible,
     });
-
     canvas.add(newMask);
     setMasks(prevMasks => [...prevMasks, newMask]);
   };
@@ -82,10 +91,8 @@ export default function CanvasDisplay({
 
   useEffect(() => {
     if (imageUrl && canvasRef.current) {
-      // Clear everything from previous images
       setMasks([]);
       setColorizedObjects([]);
-
       const canvas = new fabric.Canvas(canvasRef.current, {
         backgroundColor: 'black',
       });
@@ -95,11 +102,9 @@ export default function CanvasDisplay({
         if (!options.target || options.target.type !== 'image') {
           return;
         }
-        
         if (!options.e.shiftKey) {
           clearMasks();
         }
-        
         const maskData = await getMaskForPoint(options.pointer);
         drawMask(maskData);
       });

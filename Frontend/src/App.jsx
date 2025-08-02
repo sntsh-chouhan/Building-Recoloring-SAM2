@@ -7,10 +7,10 @@ import './App.css';
 function App() {
   const [imageUrl, setImageUrl] = useState(null);
   const [selectedColor, setSelectedColor] = useState('#ef4444');
-  
-  // Add state triggers for our buttons
   const [applyColorTrigger, setApplyColorTrigger] = useState(0);
   const [downloadTrigger, setDownloadTrigger] = useState(0);
+  // Add state for mask visibility
+  const [areMasksVisible, setAreMasksVisible] = useState(true);
 
   return (
     <div id="app-container">
@@ -19,17 +19,20 @@ function App() {
         <Toolbar
           selectedColor={selectedColor}
           setSelectedColor={setSelectedColor}
-          // Pass the trigger setters to the Toolbar
           onApplyColor={() => setApplyColorTrigger(c => c + 1)}
           onDownload={() => setDownloadTrigger(c => c + 1)}
+          // Pass visibility state and setter to the Toolbar
+          areMasksVisible={areMasksVisible}
+          onToggleMasks={() => setAreMasksVisible(v => !v)}
         />
         <CanvasDisplay
           imageUrl={imageUrl}
           setImageUrl={setImageUrl}
           selectedColor={selectedColor}
-          // Pass the triggers themselves to the Canvas
           applyColorTrigger={applyColorTrigger}
           downloadTrigger={downloadTrigger}
+          // Pass visibility state to the Canvas
+          areMasksVisible={areMasksVisible}
         />
       </main>
     </div>
