@@ -1,5 +1,3 @@
-// src/App.jsx
-
 import { useState } from 'react';
 import Header from './components/Header';
 import Toolbar from './components/Toolbar';
@@ -8,19 +6,31 @@ import './App.css';
 
 function App() {
   const [imageUrl, setImageUrl] = useState(null);
-  // Add state for the selected color
-  const [selectedColor, setSelectedColor] = useState('#ef4444'); // Default to the first color
+  const [selectedColor, setSelectedColor] = useState('#ef4444');
+  
+  // Add state triggers for our buttons
+  const [applyColorTrigger, setApplyColorTrigger] = useState(0);
+  const [downloadTrigger, setDownloadTrigger] = useState(0);
 
   return (
     <div id="app-container">
       <Header />
       <main id="app-main">
-        {/* Pass color state down to the Toolbar */}
         <Toolbar
           selectedColor={selectedColor}
           setSelectedColor={setSelectedColor}
+          // Pass the trigger setters to the Toolbar
+          onApplyColor={() => setApplyColorTrigger(c => c + 1)}
+          onDownload={() => setDownloadTrigger(c => c + 1)}
         />
-        <CanvasDisplay imageUrl={imageUrl} setImageUrl={setImageUrl} />
+        <CanvasDisplay
+          imageUrl={imageUrl}
+          setImageUrl={setImageUrl}
+          selectedColor={selectedColor}
+          // Pass the triggers themselves to the Canvas
+          applyColorTrigger={applyColorTrigger}
+          downloadTrigger={downloadTrigger}
+        />
       </main>
     </div>
   );

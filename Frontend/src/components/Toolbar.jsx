@@ -1,13 +1,10 @@
-// src/components/Toolbar.jsx
-
-import { Download, Layers, Palette, Pencil } from 'lucide-react';
+import { Download, Layers, Pencil } from 'lucide-react';
 import ColorPalette from './ColorPalette';
 
-// Receive the color props
-export default function Toolbar({ selectedColor, setSelectedColor }) {
+// Receive the new 'on' functions as props
+export default function Toolbar({ selectedColor, setSelectedColor, onApplyColor, onDownload }) {
   return (
     <aside id="toolbar">
-      {/* Pass the props down to the palette */}
       <ColorPalette
         selectedColor={selectedColor}
         setSelectedColor={setSelectedColor}
@@ -17,10 +14,12 @@ export default function Toolbar({ selectedColor, setSelectedColor }) {
         <button className="tool-button">
           <Layers size={18} /> Toggle All Masks
         </button>
-        <button className="tool-button primary">
+        {/* Add onClick handler */}
+        <button className="tool-button primary" onClick={onApplyColor}>
           <Pencil size={18} /> Apply Color
         </button>
-        <button className="tool-button secondary">
+        {/* Add onClick handler */}
+        <button className="tool-button secondary" onClick={onDownload}>
           <Download size={18} /> Download Image
         </button>
       </div>
