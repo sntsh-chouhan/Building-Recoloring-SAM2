@@ -1,42 +1,162 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* General Resets and Body Styles */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #27272a; /* zinc-800 */
+  color: #f4f4f5; /* zinc-100 */
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* App Layout */
+#app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+#app-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* Header */
+#main-header {
+  background-color: #18181b; /* zinc-900 */
+  padding: 1rem;
+  border-bottom: 1px solid #3f3f46; /* zinc-700 */
+  display: flex;
+  align-items: center;
 }
 
-.card {
-  padding: 2em;
+#main-header h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
 }
 
-.read-the-docs {
-  color: #888;
+#header-icon {
+  color: #60a5fa; /* blue-400 */
+  margin-right: 0.75rem;
+}
+
+/* Toolbar */
+#toolbar {
+  width: 256px; /* 16rem */
+  background-color: #27272a; /* zinc-800 */
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  border-right: 1px solid #3f3f46; /* zinc-700 */
+}
+
+.tool-section h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #d4d4d8; /* zinc-300 */
+}
+
+.tool-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.375rem;
+  border: none;
+  background-color: #3f3f46; /* zinc-700 */
+  color: white;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.tool-button:hover {
+  background-color: #52525b; /* zinc-600 */
+}
+
+.tool-button.primary {
+  background-color: #2563eb; /* blue-600 */
+}
+.tool-button.primary:hover {
+  background-color: #3b82f6; /* blue-500 */
+}
+
+.tool-button.secondary {
+  background-color: #16a34a; /* green-600 */
+}
+.tool-button.secondary:hover {
+  background-color: #22c55e; /* green-500 */
+}
+
+/* Color Palette */
+#color-palette h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #d4d4d8; /* zinc-300 */
+}
+
+#color-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.color-swatch {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 2px solid #52525b; /* zinc-600 */
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+}
+
+/* Canvas Area */
+#canvas-display {
+  flex: 1;
+  background-color: #18181b; /* zinc-900 */
+  padding: 1rem;
+}
+
+#canvas-container {
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  border-radius: 0.375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Image Uploader */
+#image-uploader {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(39, 39, 42, 0.5); /* zinc-700/50 */
+  border-radius: 0.375rem;
+  border: 2px dashed #71717a; /* zinc-500 */
+  color: #a1a1aa; /* zinc-400 */
+}
+
+#image-uploader h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #e4e4e7; /* zinc-200 */
+  margin: 1rem 0 0.25rem 0;
 }
