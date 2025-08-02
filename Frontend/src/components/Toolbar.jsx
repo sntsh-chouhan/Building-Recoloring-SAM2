@@ -1,10 +1,17 @@
+// src/components/Toolbar.jsx
+
 import { Download, Layers, Palette, Pencil } from 'lucide-react';
 import ColorPalette from './ColorPalette';
 
-export default function Toolbar() {
+// Receive the color props
+export default function Toolbar({ selectedColor, setSelectedColor }) {
   return (
     <aside id="toolbar">
-      <ColorPalette />
+      {/* Pass the props down to the palette */}
+      <ColorPalette
+        selectedColor={selectedColor}
+        setSelectedColor={setSelectedColor}
+      />
       <div className="tool-section">
         <h3>Tools</h3>
         <button className="tool-button">

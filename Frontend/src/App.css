@@ -167,3 +167,9 @@ body {
   color: #e4e4e7; /* zinc-200 */
   margin: 1rem 0 0.25rem 0;
 }
+
+.color-swatch.selected {
+  border-color: #ffffff; /* White border */
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
